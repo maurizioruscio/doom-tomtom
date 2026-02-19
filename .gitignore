@@ -1,0 +1,17 @@
+# Build artifacts
+*.o
+*.ko
+*.mod.c
+*.order
+*.symvers
+
+# Logs
+*.log
+
+# WAD files (copyrighted, users must provide their own)
+*.wad
+
+# Editor files
+*~
+*.swp
+.vscode/

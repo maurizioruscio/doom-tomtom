@@ -1,0 +1,15 @@
+--- a/src/video/fbcon/SDL_fbvideo.c
++++ b/src/video/fbcon/SDL_fbvideo.c
+@@ -1058,8 +1058,10 @@
+ 		if ( !shadow_fb &&
+ 				ioctl(console_fd, FBIOPUT_VSCREENINFO, &vinfo) < 0 ) {
+ 			vinfo.yres_virtual = height;
+-			if ( ioctl(console_fd, FBIOPUT_VSCREENINFO, &vinfo) < 0 ) {
+-				SDL_SetError("Couldn't set console screen info");
++			if ( ioctl(console_fd, FBIOPUT_VSCREENINFO, &vinfo) < 0 ) {
++				/* TomTom S3C24XX LCD driver rejects FBIOPUT_VSCREENINFO.
++				   Fall back to reading the current framebuffer config. */
++				ioctl(console_fd, FBIOGET_VSCREENINFO, &vinfo);
+-				return(NULL);
+ 			}
+ 		}

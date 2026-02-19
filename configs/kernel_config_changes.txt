@@ -1,0 +1,52 @@
+# Kernel Configuration Changes for DOOM on TomTom
+#
+# Apply these changes to the OpenTom kernel/.config file
+# These enable Virtual Terminal, Framebuffer Console, and USB Host support
+# while disabling broken USB Gadget drivers.
+#
+# Usage:
+#   cd OpenTom/kernel
+#   cp .config .config.bak
+#   # Apply changes below, then:
+#   linux32 make oldconfig
+#   cd .. && linux32 make ttsystem
+
+# ============================================
+# ENABLE: Virtual Terminal + Framebuffer Console
+# ============================================
+# Without these, SDL's fbcon backend cannot open a console terminal.
+
+# CONFIG_VT is not set        →  CONFIG_VT=y
+# (not present)               →  CONFIG_VT_CONSOLE=y
+# (not present)               →  CONFIG_HW_CONSOLE=y
+# (not present)               →  CONFIG_FRAMEBUFFER_CONSOLE=y
+# (not present)               →  CONFIG_FONTS=y
+# (not present)               →  CONFIG_FONT_8x8=y
+# (not present)               →  CONFIG_FONT_8x16=y
+
+# ============================================
+# DISABLE: VGA Console
+# ============================================
+# vgacon.c references x86 PCI memory (PCIMEM_BASE) which doesn't exist on ARM.
+# This causes a build failure if CONFIG_VT pulls it in.
+
+# CONFIG_VGA_CONSOLE=y        →  # CONFIG_VGA_CONSOLE is not set
+
+# ============================================
+# CHANGE: USB OHCI and HID from module to built-in
+# ============================================
+# As modules, ohci-hcd.ko fails to load due to missing symbol
+# 's3c2443_resurrect_phy'. Building them into the kernel resolves this.
+
+# CONFIG_USB_OHCI_HCD=m       →  CONFIG_USB_OHCI_HCD=y
+# CONFIG_USB_HID=m            →  CONFIG_USB_HID=y
+
+# ============================================
+# DISABLE: USB Gadget (broken on this SoC)
+# ============================================
+# Both S3C High Speed and Full Speed USB gadget drivers reference
+# undefined register symbols (S3C_MISCCR, S3C_GPFDAT, etc.)
+# and won't compile for the TomTom One 3rd Edition's SoC variant.
+
+# CONFIG_USB_GADGET=y         →  # CONFIG_USB_GADGET is not set
+# CONFIG_USB_ETH=m            →  # CONFIG_USB_ETH is not set

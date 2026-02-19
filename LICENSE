@@ -1,0 +1,13 @@
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+ 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+ See https://www.gnu.org/licenses/old-licenses/gpl-2.0.html for the full text.
+
+ This project contains patches and scripts for the Linux kernel, SDL, and
+ PrBoom, all of which are licensed under the GPL v2. Accordingly, all
+ original content in this repository is also released under the GPL v2.
